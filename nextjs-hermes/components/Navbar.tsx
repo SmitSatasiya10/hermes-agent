@@ -1,0 +1,1 @@
+[{'react': 'xport default function Navbar() {\n  const [menuOpen', 'className=': -2, 'hover': 'text-white dark:hover:text-white focus:outline-none', 'xmlns=': 'ttp://www.w3.org/2000/svg', ' stroke="currentColor">\n                  <path strokeLinecap="round" strokeLinejoin="round': 'trokeWidth={2'}, {'h16': 'svg>\n              )'}, {'className=': 'd:hidden', 'block': 'hidden'}]

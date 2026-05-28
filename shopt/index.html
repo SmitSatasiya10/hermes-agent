@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopt - Todo Admin Panel</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap');
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #0f172a;
+        }
+    </style>
+</head>
+<body class="text-slate-100 min-h-screen pb-12">
+    <div class="max-w-6xl mx-auto px-4 pt-8">
+        <!-- Header -->
+        <header class="flex flex-col md:flex-row justify-between items-center mb-8 pb-6 border-b border-slate-800">
+            <div class="flex items-center gap-3 mb-4 md:mb-0">
+                <div class="p-3 bg-indigo-600 rounded-xl shadow-lg shadow-indigo-500/30">
+                    <i class="fa-solid fa-list-check text-2xl text-white"></i>
+                </div>
+                <div>
+                    <h1 class="text-2xl font-bold tracking-tight text-white flex items-center gap-2">
+                        Shopt Admin Panel
+                        <span class="text-xs bg-indigo-500/20 text-indigo-400 px-2.5 py-0.5 rounded-full font-medium">v1.0</span>
+                    </h1>
+                    <p class="text-xs text-slate-400">Control & monitor your items and tasks</p>
+                </div>
+            </div>
+            <div class="flex items-center gap-3">
+                <span class="text-sm text-slate-400 flex items-center gap-2 bg-slate-900/60 border border-slate-800 px-3.5 py-1.5 rounded-lg">
+                    <span class="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span>
+                    Live Connection
+                </span>
+            </div>
+        </header>
+
+        <!-- Main Stats Widget Grid -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+            <div class="bg-slate-900/80 border border-slate-800 p-5 rounded-2xl flex items-center justify-between">
+                <div>
+                    <p class="text-xs text-slate-400 uppercase font-semibold tracking-wider">Total Tasks</p>
+                    <h3 id="stat-total" class="text-2xl font-bold mt-1 text-white">0</h3>
+                </div>
+                <div class="p-3 bg-slate-800 rounded-xl text-indigo-400">
+                    <i class="fa-solid fa-layer-group text-lg"></i>
+                </div>
+            </div>
+            <div class="bg-slate-900/80 border border-slate-800 p-5 rounded-2xl flex items-center justify-between">
+                <div>
+                    <p class="text-xs text-slate-400 uppercase font-semibold tracking-wider">Completed</p>
+                    <h3 id="stat-completed" class="text-2xl font-bold mt-1 text-emerald-400">0</h3>
+                </div>
+                <div class="p-3 bg-emerald-500/10 rounded-xl text-emerald-400">
+                    <i class="fa-solid fa-circle-check text-lg"></i>
+                </div>
+            </div>
+            <div class="bg-slate-900/80 border border-slate-800 p-5 rounded-2xl flex items-center justify-between">
+                <div>
+                    <p class="text-xs text-slate-400 uppercase font-semibold tracking-wider">Pending</p>
+                    <h3 id="stat-pending" class="text-2xl font-bold mt-1 text-amber-400">0</h3>
+                </div>
+                <div class="p-3 bg-amber-500/10 rounded-xl text-amber-400">
+                    <i class="fa-solid fa-clock text-lg"></i>
+                </div>
+            </div>
+            <div class="bg-slate-900/80 border border-slate-800 p-5 rounded-2xl flex items-center justify-between">
+                <div>
+                    <p class="text-xs text-slate-400 uppercase font-semibold tracking-wider">Completion Rate</p>
+                    <h3 id="stat-rate" class="text-2xl font-bold mt-1 text-cyan-400">0%</h3>
+                </div>
+                <div class="p-3 bg-cyan-500/10 rounded-xl text-cyan-400">
+                    <i class="fa-solid fa-chart-pie text-lg"></i>
+                </div>
+            </div>
+        </div>
+
+        <!-- Content Area -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+            <!-- Left: Add New Todo -->
+            <div class="lg:col-span-4 space-y-6">
+                <div class="bg-slate-900/80 border border-slate-800 p-6 rounded-2xl shadow-xl">
+                    <h2 class="text-lg font-bold mb-4 text-white flex items-center gap-2">
+                        <i class="fa-solid fa-plus text-indigo-400 text-sm"></i>
+                        Add New Task
+                    </h2>
+                    <form id="todo-form" class="space-y-4">
+                        <div>
+                            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5">Task Description</label>
+                            <input type="text" id="todo-text" required placeholder="e.g. Purchase shipping labels" 
+                                class="w-full bg-slate-950/60 border border-slate-800 focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 rounded-xl px-4 py-3 text-sm text-white placeholder-slate-500 transition outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5">Priority Level</label>
+                            <select id="todo-priority" class="w-full bg-slate-950/60 border border-slate-800 focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 rounded-xl px-4 py-3 text-sm text-white transition outline-none">
+                                <option value="high">🔴 High Priority</option>
+                                <option value="medium" selected>🟡 Medium Priority</option>
+                                <option value="low">🟢 Low Priority</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="w-full bg-indigo-600 hover:bg-indigo-500 active:bg-indigo-700 text-white font-semibold py-3 px-4 rounded-xl shadow-lg shadow-indigo-600/20 transition-all flex items-center justify-center gap-2 text-sm mt-2">
+                            <i class="fa-solid fa-plus"></i>
+                            Add to Board
+                        </button>
+                    </form>
+                </div>
+
+                <div class="bg-slate-900/40 border border-slate-800/60 p-5 rounded-2xl text-xs text-slate-400 space-y-2">
+                    <p class="font-semibold text-slate-300">💡 Quick Admin Tips:</p>
+                    <p>• Clicking a task's checkbox instantly updates status on the server.</p>
+                    <p>• Use the filters on the right to focus on active or prioritized tasks.</p>
+                    <p>• The backend serves requests dynamically from <code>todos.json</code>.</p>
+                </div>
+            </div>
+
+            <!-- Right: Todo Board -->
+            <div class="lg:col-span-8 bg-slate-900/80 border border-slate-800 p-6 rounded-2xl shadow-xl flex flex-col min-h-[480px]">
+                <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6">
+                    <h2 class="text-lg font-bold text-white flex items-center gap-2">
+                        <i class="fa-solid fa-table-list text-indigo-400 text-sm"></i>
+                        Active Board View
+                    </h2>
+                    <!-- Filters -->
+                    <div class="flex bg-slate-950/80 p-1 rounded-xl border border-slate-800 text-xs">
+                        <button onclick="setFilter('all')" id="filter-all" class="px-4 py-1.5 rounded-lg font-semibold transition bg-indigo-600 text-white">All</button>
+                        <button onclick="setFilter('active')" id="filter-active" class="px-4 py-1.5 rounded-lg font-semibold text-slate-400 hover:text-white transition">Active</button>
+                        <button onclick="setFilter('completed')" id="filter-completed" class="px-4 py-1.5 rounded-lg font-semibold text-slate-400 hover:text-white transition">Completed</button>
+                    </div>
+                </div>
+
+                <!-- Todo List Container -->
+                <div id="todos-container" class="space-y-3 flex-1 overflow-y-auto max-h-[500px] pr-1">
+                    <!-- Dynamic Items Go Here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let todos = [];
+        let currentFilter = 'all';
+
+        async function fetchTodos() {
+            try {
+                const response = await fetch('/api/todos');
+                todos = await response.json();
+                render();
+            } catch (error) {
+                console.error("Error fetching todos:", error);
+            }
+        }
+
+        async function addTodo(event) {
+            event.preventDefault();
+            const textInput = document.getElementById('todo-text');
+            const priorityInput = document.getElementById('todo-priority');
+            
+            const payload = {
+                text: textInput.value,
+                priority: priorityInput.value
+            };
+
+            try {
+                const response = await fetch('/api/todos', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                if (response.ok) {
+                    textInput.value = '';
+                    await fetchTodos();
+                }
+            } catch (error) {
+                console.error("Error adding todo:", error);
+            }
+        }
+
+        async function toggleTodo(id, currentStatus) {
+            try {
+                const response = await fetch(`/api/todos/${id}`, {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ completed: !currentStatus })
+                });
+                if (response.ok) {
+                    await fetchTodos();
+                }
+            } catch (error) {
+                console.error("Error toggling todo:", error);
+            }
+        }
+
+        async function deleteTodo(id) {
+            if (!confirm("Are you sure you want to delete this task?")) return;
+            try {
+                const response = await fetch(`/api/todos/${id}`, {
+                    method: 'DELETE'
+                });
+                if (response.ok) {
+                    await fetchTodos();
+                }
+            } catch (error) {
+                console.error("Error deleting todo:", error);
+            }
+        }
+
+        function setFilter(filter) {
+            currentFilter = filter;
+            ['all', 'active', 'completed'].forEach(f => {
+                const btn = document.getElementById(`filter-${f}`);
+                if (f === filter) {
+                    btn.className = "px-4 py-1.5 rounded-lg font-semibold transition bg-indigo-600 text-white";
+                } else {
+                    btn.className = "px-4 py-1.5 rounded-lg font-semibold text-slate-400 hover:text-white transition";
+                }
+            });
+            render();
+        }
+
+        function render() {
+            const container = document.getElementById('todos-container');
+            container.innerHTML = '';
+
+            let filtered = todos;
+            if (currentFilter === 'active') {
+                filtered = todos.filter(t => !t.completed);
+            } else if (currentFilter === 'completed') {
+                filtered = todos.filter(t => t.completed);
+            }
+
+            // Sort high -> medium -> low
+            const priorityWeights = { high: 3, medium: 2, low: 1 };
+            filtered.sort((a, b) => {
+                if (a.completed !== b.completed) {
+                    return a.completed ? 1 : -1;
+                }
+                return priorityWeights[b.priority] - priorityWeights[a.priority];
+            });
+
+            if (filtered.length === 0) {
+                container.innerHTML = `
+                    <div class="flex flex-col items-center justify-center py-16 text-slate-500">
+                        <i class="fa-regular fa-clipboard text-4xl mb-3"></i>
+                        <p class="text-sm">No tasks found inside this view</p>
+                    </div>
+                `;
+            } else {
+                filtered.forEach(todo => {
+                    const div = document.createElement('div');
+                    
+                    let priorityBadge = '';
+                    if (todo.priority === 'high') {
+                        priorityBadge = '<span class="text-[10px] uppercase tracking-wider font-semibold px-2 py-0.5 rounded-md bg-rose-500/10 text-rose-400 border border-rose-500/20">High</span>';
+                    } else if (todo.priority === 'medium') {
+                        priorityBadge = '<span class="text-[10px] uppercase tracking-wider font-semibold px-2 py-0.5 rounded-md bg-amber-500/10 text-amber-400 border border-amber-500/20">Medium</span>';
+                    } else {
+                        priorityBadge = '<span class="text-[10px] uppercase tracking-wider font-semibold px-2 py-0.5 rounded-md bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">Low</span>';
+                    }
+
+                    div.className = `flex items-center justify-between p-4 rounded-xl border transition-all ${
+                        todo.completed 
+                        ? 'bg-slate-950/40 border-slate-900 text-slate-500' 
+                        : 'bg-slate-950/70 border-slate-800 hover:border-slate-700 text-slate-100'
+                    }`;
+
+                    div.innerHTML = `
+                        <div class="flex items-center gap-3.5 flex-1 min-w-0">
+                            <button onclick="toggleTodo(${todo.id}, ${todo.completed})" class="flex-shrink-0 transition-all focus:outline-none">
+                                <i class="${todo.completed ? 'fa-solid fa-square-check text-indigo-500 text-xl' : 'fa-regular fa-square text-slate-600 hover:text-indigo-400 text-xl'}"></i>
+                            </button>
+                            <span class="text-sm truncate ${todo.completed ? 'line-through' : ''}">${todo.text}</span>
+                        </div>
+                        <div class="flex items-center gap-3 ml-4">
+                            ${priorityBadge}
+                            <button onclick="deleteTodo(${todo.id})" class="text-slate-500 hover:text-rose-400 p-1.5 rounded-lg hover:bg-slate-900 transition-colors">
+                                <i class="fa-regular fa-trash-can"></i>
+                            </button>
+                        </div>
+                    `;
+                    container.appendChild(div);
+                });
+            }
+
+            // Update stats
+            const total = todos.length;
+            const completed = todos.filter(t => t.completed).length;
+            const pending = total - completed;
+            const rate = total > 0 ? Math.round((completed / total) * 100) : 0;
+
+            document.getElementById('stat-total').innerText = total;
+            document.getElementById('stat-completed').innerText = completed;
+            document.getElementById('stat-pending').innerText = pending;
+            document.getElementById('stat-rate').innerText = `${rate}%`;
+        }
+
+        document.getElementById('todo-form').addEventListener('submit', addTodo);
+        window.addEventListener('DOMContentLoaded', fetchTodos);
+    </script>
+</body>
+</html>
